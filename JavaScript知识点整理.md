@@ -44,3 +44,35 @@ var child2 = new Child()
 console.log(child2.songs) // ['You Belong With me']
 ```
 使用构造函数创建实例，必须用`new`操作符，意味着可以将它的实例标识为一种特定的类型。缺点：每个方法都要在每个实例上创建一遍，若将函数提到全局，可解决这个问题，但又会污染全局作用域。因为该函数实际只能被某个对象调用。
+## 原型模式
+```
+function Person() {
+}
+
+var friend = new Person()
+Person.prototype.sayHi = function () {
+    console.log('hello')
+}
+
+Person.prototype = {
+    // constructor: Person,
+    name: 'prototype',
+    friends: ['a', 'b'],
+    sayName: function () {
+        return this.name
+    }
+}
+
+var person1 = new Person()
+var person2 = new Person()
+person1.friends.push('c')
+
+console.log(person1.sayName === person2.sayName) // true
+console.log(person1.friends === person2.friends) // true
+console.log(person1.constructor == Object) // true
+console.log(friend.constructor == Person) // true
+
+console.log(friend.sayHi()) // 'hello'
+console.log(friend.sayName) // undefined
+```
+特点：所有对象实例共享它所包含的属性和方法，这即是原型模式的优点也是它的缺点，对于引用类型的属性来说，这个问题比较突出；需要注意的是：如果设置构造函数的prototype为对象字面量形式创建的新对象，那么constructor将不再指向该构造函数，并且会切断了现有原型与任何之前已存在的对象实例之间的关系。
