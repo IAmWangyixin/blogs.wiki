@@ -1,9 +1,12 @@
-# 创建对象模式以及优缺点整理
+# 继承以及优缺点整理
 [本章节对应demo练习](https://github.com/wangyimei/learing-code/blob/master/src/object)
+在学习继承的相关知识点之前，先整理一下创建对象的几种模式以及它们的优缺点
+
+## 创建对象模式以及优缺点整理
 背景：最初是使用**Object构造函数**和**单个字面量**创建单个对象。
 缺点：使用同一个接口创建多个对象，会产生大量重复的代码。
 为了解决这个问题，使用了工厂模式的一种变体。
-## 工厂模式
+### 工厂模式
 考虑到ECMAScript中无法创建类，就使用函数来封装以特定接口创建对象的细节。
 
 ```
@@ -19,11 +22,11 @@ function createPerson(name, age, job) {
     return o
 }
 
-var person1 = createPerson('test1', '18', 'sudents')
+var person1 = createPerson('test1', '18', 'student')
 var person2 = createPerson('nina', '2*', 'web developer')
 ```
 解决了上述问题，无论调用多少次，只返回包含三个属性的对象；缺点：创建的对象原型指向null，无法识别对象。
-## 构造函数
+### 构造函数
 ```
 function Person() {
     this.name = 'Tylor'
@@ -44,7 +47,7 @@ var child2 = new Child()
 console.log(child2.songs) // ['You Belong With me']
 ```
 使用构造函数创建实例，必须用`new`操作符，意味着可以将它的实例标识为一种特定的类型。缺点：每个方法都要在每个实例上创建一遍，若将函数提到全局，可解决这个问题，但又会污染全局作用域。因为该函数实际只能被某个对象调用。
-## 原型模式
+### 原型模式
 ```
 function Person() {
 }
@@ -75,4 +78,14 @@ console.log(friend.constructor == Person) // true
 console.log(friend.sayHi()) // 'hello'
 console.log(friend.sayName) // undefined
 ```
-特点：所有对象实例共享它所包含的属性和方法，这即是原型模式的优点也是它的缺点，对于引用类型的属性来说，这个问题比较突出；需要注意的是：如果设置构造函数的prototype为对象字面量形式创建的新对象，那么constructor将不再指向该构造函数，并且会切断了现有原型与任何之前已存在的对象实例之间的关系。
+特点：所有对象实例共享它所包含的属性和方法，这即是原型模式的优点也是它的缺点，对于引用类型的属性来说，这个问题比较突出。
+需要注意的是：如果设置构造函数的`prototype`为对象字面量形式创建的新对象，那么`constructor`将不再指向该构造函数，并且会切断了现有原型与任何之前已存在的对象实例之间的关系。
+
+## `constructor`、`_proto_`、`prototype`
+开始继承前，还要再捋捋这三个到底是啥。
+### 原型对象
+只要创建了一个新函数，就会（根据一组特定的规则）为该函数创建一个`prototype`属性，这个属性指向函数的原型对象。在默认情况下，所有的原型都会自动获得一个`contructor`属性，这个属性包含一个指向`prototype`属性所在函数的指针。当调用构造函数创建一个新实例，新实例中会包含一个(`_proto_`)指向构造函数的原型对象。
+
+再总结一下：`prototype`是**（构造）函数**的一个属性，指向函数的原型对象；`constructor`是**原型对象**默认属性，指向（构造）函数；`_proto_`是构造函数**实例**的属性，指向构造函数的原型对象。
+### 重写原型对象
+假设创建了一个`Person`构造函数，如果将`Person.prototype`设置为等于一个以字面量创建的对象，那么`constructor`就不再指向`Person`了，而是指向`Object`（也就是等于以字面量创建对象的`constructor`了，重新赋值了嘛。）；如果`constructor`很重要的话，可以重新设置其值为`Person`。重写原型对象还会切断**现有原型**与之前**已存在实例**之间的联系；已存在实例引用的仍然是最初的原型。
