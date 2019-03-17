@@ -86,6 +86,94 @@ console.log(friend.sayName) // undefined
 ### 原型对象
 只要创建了一个新函数，就会（根据一组特定的规则）为该函数创建一个`prototype`属性，这个属性指向函数的原型对象。在默认情况下，所有的原型都会自动获得一个`contructor`属性，这个属性包含一个指向`prototype`属性所在函数的指针。当调用构造函数创建一个新实例，新实例中会包含一个(`_proto_`)指向构造函数的原型对象。
 
-再总结一下：`prototype`是**（构造）函数**的一个属性，指向函数的原型对象；`constructor`是**原型对象**默认属性，指向（构造）函数；`_proto_`是构造函数**实例**的属性，指向构造函数的原型对象。
+再总结一下：`prototype`是（构造）**函数**的一个属性，指向函数的原型对象；`constructor`是**原型对象**默认属性，指向（构造）函数；`_proto_`是构造函数**实例**的属性，指向构造函数的原型对象。
 ### 重写原型对象
 假设创建了一个`Person`构造函数，如果将`Person.prototype`设置为等于一个以字面量创建的对象，那么`constructor`就不再指向`Person`了，而是指向`Object`（也就是等于以字面量创建对象的`constructor`了，重新赋值了嘛。）；如果`constructor`很重要的话，可以重新设置其值为`Person`。重写原型对象还会切断**现有原型**与之前**已存在实例**之间的联系；已存在实例引用的仍然是最初的原型。
+## 继承
+许多OO语言支持两种继承方式：接口继承和实现继承。ECMAscript只支持实现继承，其实现继承主要是依靠原型链来实现。
+### 原型链继承
+基本思想：利用原型让一个引用类型继承另一个引用类型的属性和方法。
+```
+function SuperType() {
+    this.property = '111'
+    this.color = ['violet', 'orange']
+}
+
+function SubType() {
+}
+
+SubType.prototype = new SuperType()
+
+var instance1 = new SubType()
+instance1.property // '111'
+// 但是问题如下：
+instance1.color.push('red')
+
+var instance2 = new SubType()
+instance2.color // ['violet', 'orange', 'red']
+```
+缺点：1.包含引用类型的原型，原型属性会被所有实例共享；2.实例不能向超类传参，也就是说不能在不影响所有对象实例的情况下，给超类型的构造函数传参。
+### 借用构造函数(经典继承)
+```
+function SuperType(name) {
+    this.name = name
+    this.color = ['violet', 'orange']
+}
+
+function SubType(name) {
+    SuperType.call(this, name)
+}
+
+var instance1 = new SubType()
+instance1.color.push('white')
+
+var instance2 = new SubType(passenger)
+instance2.color // ['violet', 'orange']
+//可传参
+instance2.name //'passenger'
+
+// 问题是：
+SuperType.prototype.age = '18'
+SuperType.prototype.sayName = function() {
+    console.log(this.name)
+}
+
+var instance3 = new SubType()
+instance3.age   //undefined
+instance3.sayName //undefined
+```
+优点：每个实例都会具有自己的属性;实例可向超类型传参。
+
+缺点：实例的方法无法复用；超类型的原型中的属性和方法，子类型无法继承。
+### 组合继承（最常用的继承模式）
+```
+function SuperType(name) {
+    this.name = name
+    this.color = ['violet', 'orange']
+}
+
+SuperType.prototype.age = '18'
+SuperType.prototype.sayName = function() {
+    console.log(this.name)
+}
+
+function SubType(name, job) {
+    SuperType.call(this, name)
+    this.job = job
+}
+
+SubType.prototype = new SuperType()
+SubType.prototype.constructor = SubType
+SubType.prototype.sayJob = function() {
+    console.log(this.job)
+}
+
+var instance1 = new SubType('test1', 'student')
+instance1.color.push('blue')
+instance1.sayName()  // 'test1'
+
+var instance2 = new SubType('nina', 'web developer')
+instance2.color //['violet', 'orange']
+instance2.sayJob() //'web developer'
+```
+组合继承避免了原型链和借用构造函数的缺点，融合了两者的优点，成为Javascript中最常用的继承模式。
