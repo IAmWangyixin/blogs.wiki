@@ -158,11 +158,13 @@ SuperType.prototype.sayName = function() {
 }
 
 function SubType(name, job) {
-    SuperType.call(this, name)
+    SuperType.call(this, name) // 第二次调用
     this.job = job
 }
 
-SubType.prototype = new SuperType()
+SubType.prototype = new SuperType()  // 第一次调用
+// 组合继承的问题（创建了不必要的属性，通过构造函数覆盖该属性）
+console.log(SubType.prototype.color) // [ 'violet', 'orange' ]
 SubType.prototype.constructor = SubType
 SubType.prototype.sayJob = function() {
     console.log(this.job)
@@ -177,3 +179,30 @@ instance2.color //['violet', 'orange']
 instance2.sayJob() //'web developer'
 ```
 组合继承避免了原型链和借用构造函数的缺点，融合了两者的优点，成为Javascript中最常用的继承模式。
+
+缺点：无论什么情况，都需要调用两次超类构造函数；不得不在调用子类型构造函数中重写对象实例的属性。
+## 寄生组合式继承
+通过借用构造函数继承属性，通过原型链的混成形式继承方法。解决了组合继承的问题。
+```
+function SuperType(name) {
+    this.name = name
+    this.color = ['violet', 'orange']
+}
+SuperType.prototype.age = '18'
+SuperType.prototype.sayName = function() {
+    return this.name
+}
+function SubType(name, job) {
+    SuperType.call(this, name)
+    this.job = job
+}
+// 留意
+function F() {}
+F.prototype = SuperType.prototype;
+SubType.prototype = new F()
+SubType.prototype.constructor = SubType
+SubType.prototype.sayJob = function() {
+    return this.job
+}
+```
+该方式只调用了一次`SuperType`构造函数，并且因此避免了在`SubType.prototype`上创建不必要的、多余的属性。所以普片认为寄生组合式继承是最理性的继承范式。
