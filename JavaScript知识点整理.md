@@ -1,3 +1,7 @@
+# 内容链接
+1. [继承以及优缺点整理](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86#%E7%BB%A7%E6%89%BF%E4%BB%A5%E5%8F%8A%E4%BC%98%E7%BC%BA%E7%82%B9%E6%95%B4%E7%90%86)
+2. [Class](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86#class)
+3. [Promise](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86#Promise)
 # 继承以及优缺点整理
 [本章节对应demo练习](https://github.com/wangyimei/learing-code/blob/master/src/object)
 在学习继承的相关知识点之前，先整理一下创建对象的几种模式以及它们的优缺点
@@ -207,6 +211,8 @@ SubType.prototype.sayJob = function() {
 ```
 该方式只调用了一次`SuperType`构造函数，并且因此避免了在`SubType.prototype`上创建不必要的、多余的属性。所以普片认为寄生组合式继承是最理性的继承范式。
 
+[回到顶部](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86/_edit#%E5%86%85%E5%AE%B9%E9%93%BE%E6%8E%A5)
+
 # class
 ECMAScript 2015 中引入的 JavaScript 类实质上是 JavaScript 现有的基于原型的继承的语法糖。类实际上是个“特殊的函数”，类语法有两个组成部分：类表达式和类声明。
 ## 基本语法
@@ -363,3 +369,15 @@ B.m();
 //  undefined
 // 3
 ```
+
+[回到顶部](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86/_edit#%E5%86%85%E5%AE%B9%E9%93%BE%E6%8E%A5)
+# Promise
+`Promise`是异步编程的一种解决方案，比传统的解决方案——回调和事件——更合理和强大。`Promise`总共有三种状态：`pending`、`fulfilled`、`rejected`；只有异步操作的结果可以决定当前处于那种状态，其余手段无法改变。状态只会由`pending`转变为`fulfilled`或者由`pending`转变为`rejected`，状态一旦转变就不会再变了，并且会一直保持这个结果，这是就成为resolved(已定型)。
+
+`Promise`的缺点：
+- 无法取消，一旦新建就会立即执行，无法中途取消；
+- 如果不设置回调，promise内部抛的错误不会反应到外部
+- 当处于`pending`时，无法得知目前进行到哪个阶段
+
+## 基本用法
+ES6规定，`Promise`是一个构造函数，用来生产`Promise`实例。
