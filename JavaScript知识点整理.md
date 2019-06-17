@@ -211,7 +211,7 @@ SubType.prototype.sayJob = function() {
 ```
 该方式只调用了一次`SuperType`构造函数，并且因此避免了在`SubType.prototype`上创建不必要的、多余的属性。所以普片认为寄生组合式继承是最理性的继承范式。
 
-[回到顶部](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86/_edit#%E5%86%85%E5%AE%B9%E9%93%BE%E6%8E%A5)
+[回到顶部](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86#%E5%86%85%E5%AE%B9%E9%93%BE%E6%8E%A5)
 
 # class
 ECMAScript 2015 中引入的 JavaScript 类实质上是 JavaScript 现有的基于原型的继承的语法糖。类实际上是个“特殊的函数”，类语法有两个组成部分：类表达式和类声明。
@@ -370,7 +370,7 @@ B.m();
 // 3
 ```
 
-[回到顶部](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86/_edit#%E5%86%85%E5%AE%B9%E9%93%BE%E6%8E%A5)
+[回到顶部](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86#%E5%86%85%E5%AE%B9%E9%93%BE%E6%8E%A5)
 # Promise
 `Promise`是异步编程的一种解决方案，比传统的解决方案——回调和事件——更合理和强大。`Promise`总共有三种状态：`pending`、`fulfilled`、`rejected`；只有异步操作的结果可以决定当前处于那种状态，其余手段无法改变。状态只会由`pending`转变为`fulfilled`或者由`pending`转变为`rejected`，状态一旦转变就不会再变了，并且会一直保持这个结果，这是就成为resolved(已定型)。
 
