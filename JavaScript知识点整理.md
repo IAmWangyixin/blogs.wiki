@@ -381,3 +381,5 @@ B.m();
 
 ## 基本用法
 ES6规定，`Promise`是一个构造函数，用来生产`Promise`实例。
+
+[回到顶部](https://github.com/wangyimei/blogs/wiki/JavaScript%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86#%E5%86%85%E5%AE%B9%E9%93%BE%E6%8E%A5)
